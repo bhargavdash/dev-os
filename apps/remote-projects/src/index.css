@@ -4,11 +4,73 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
+@layer base {
+  :root {
+    --surface-950: 249 250 252;
+    --surface-900: 243 244 248;
+    --surface-850: 237 238 244;
+    --surface-800: 255 255 255;
+    --surface-750: 240 241 247;
+    --surface-700: 212 216 232;
+    --surface-600: 176 181 204;
+    --surface-500: 139 144 168;
+    --surface-400: 100 105 130;
+    --surface-300: 70 75 100;
+    --surface-200: 42 47 66;
+    --surface-100: 15 17 23;
+
+    --accent: 99 102 241;
+    --accent-light: 79 70 229;
+    --accent-lighter: 99 102 241;
+    --accent-dark: 67 56 202;
+    --accent-darker: 55 48 163;
+
+    --shadow-glow-sm: 0 0 12px -3px rgba(99, 102, 241, 0.15);
+    --shadow-glow-md: 0 0 24px -4px rgba(99, 102, 241, 0.2);
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+    --shadow-card-hover: 0 8px 30px rgba(0, 0, 0, 0.1), 0 0 1px rgba(99, 102, 241, 0.2);
+
+    --selection-bg: rgba(99, 102, 241, 0.2);
+    --selection-text: 15 17 23;
+    --shimmer-color: rgba(212, 216, 232, 0.5);
+  }
+
+  .dark {
+    --surface-950: 10 11 15;
+    --surface-900: 15 17 23;
+    --surface-850: 21 23 32;
+    --surface-800: 26 29 42;
+    --surface-750: 33 37 53;
+    --surface-700: 42 47 66;
+    --surface-600: 61 66 96;
+    --surface-500: 86 92 122;
+    --surface-400: 139 144 168;
+    --surface-300: 176 181 204;
+    --surface-200: 212 216 232;
+    --surface-100: 235 237 245;
+
+    --accent: 99 102 241;
+    --accent-light: 129 140 248;
+    --accent-lighter: 165 180 252;
+    --accent-dark: 79 70 229;
+    --accent-darker: 67 56 202;
+
+    --shadow-glow-sm: 0 0 12px -3px rgba(99, 102, 241, 0.2);
+    --shadow-glow-md: 0 0 24px -4px rgba(99, 102, 241, 0.25);
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+    --shadow-card-hover: 0 8px 30px rgba(0, 0, 0, 0.4), 0 0 1px rgba(99, 102, 241, 0.3);
+
+    --selection-bg: rgba(99, 102, 241, 0.3);
+    --selection-text: 235 237 245;
+    --shimmer-color: rgba(42, 47, 66, 0.4);
+  }
+}
+
 body {
   font-family: 'Inter', system-ui, sans-serif;
 }
 
 ::selection {
-  background: rgba(99, 102, 241, 0.3);
-  color: #ebedf5;
+  background: var(--selection-bg);
+  color: rgb(var(--selection-text));
 }

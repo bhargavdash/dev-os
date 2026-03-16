@@ -9,6 +9,7 @@ import {
   Zap,
   type LucideIcon,
 } from "lucide-react";
+import ThemeToggle from "./ThemeToggle";
 
 // Lazy-load remote components via Module Federation
 const GitHubExplorer = lazy(() => import("remoteGithub/GitHubExplorer"));
@@ -324,10 +325,7 @@ const App: React.FC = () => {
               {navItems.find((n) => n.id === activeView)?.description}
             </span>
           </div>
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 ring-2 ring-emerald-400/20" />
-            <span className="text-2xs text-surface-500">Operational</span>
-          </div>
+          <ThemeToggle />
         </header>
 
         {/* Content */}
