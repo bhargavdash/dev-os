@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
+import { Search, Package, Star, GitFork, AlertTriangle, ExternalLink, type LucideIcon } from "lucide-react";
 import "./index.css";
 
 interface GitHubUser {
@@ -47,37 +48,48 @@ const languageColors: Record<string, string> = {
 };
 
 const Skeleton: React.FC = () => (
-  <div className="animate-pulse space-y-6">
+  <div className="space-y-6">
     <div className="flex items-center gap-6">
-      <div className="w-24 h-24 rounded-full bg-surface-700" />
+      <div className="w-24 h-24 rounded-full bg-surface-750 skeleton-shimmer" />
       <div className="flex-1 space-y-3">
-        <div className="h-6 bg-surface-700 rounded w-48" />
-        <div className="h-4 bg-surface-700 rounded w-72" />
+        <div className="h-6 bg-surface-750 skeleton-shimmer rounded w-48" />
+        <div className="h-4 bg-surface-750 skeleton-shimmer rounded w-72" />
       </div>
     </div>
-    <div className="grid grid-cols-4 gap-4">
-      {[...Array(4)].map((_, i) => (
-        <div key={i} className="h-24 bg-surface-700 rounded-xl" />
+    <div className="grid grid-cols-3 gap-4">
+      {[...Array(3)].map((_, i) => (
+        <div key={i} className={`h-24 bg-surface-750 skeleton-shimmer rounded-lg ${i === 0 ? "col-span-1 md:col-span-1" : ""}`} />
       ))}
     </div>
-    <div className="h-48 bg-surface-700 rounded-xl" />
+    <div className="h-32 bg-surface-750 skeleton-shimmer rounded-lg" />
     <div className="space-y-3">
       {[...Array(5)].map((_, i) => (
-        <div key={i} className="h-20 bg-surface-700 rounded-xl" />
+        <div key={i} className="h-20 bg-surface-750 skeleton-shimmer rounded-lg" />
       ))}
     </div>
   </div>
 );
 
-const KPICard: React.FC<{ label: string; value: number; icon: string }> = ({
-  label,
-  value,
-  icon,
-}) => (
-  <div className="bg-surface-800 border border-surface-700 rounded-xl p-4 flex flex-col items-center justify-center gap-2 hover:border-accent/50 transition-all duration-300 hover:shadow-lg hover:shadow-accent/5">
-    <span className="text-2xl">{icon}</span>
-    <span className="text-2xl font-bold text-white">{value.toLocaleString()}</span>
-    <span className="text-xs text-gray-400 uppercase tracking-wider font-medium">{label}</span>
+interface KPICardProps {
+  label: string;
+  value: number;
+  icon: LucideIcon;
+  featured?: boolean;
+}
+
+const KPICard: React.FC<KPICardProps> = ({ label, value, icon: Icon, featured }) => (
+  <div
+    className={`bg-surface-800 border rounded-lg p-4 flex flex-col items-center justify-center gap-2 transition-all duration-300 hover:shadow-card-hover hover:border-surface-600 ${
+      featured
+        ? "border-accent/20 shadow-glow-sm"
+        : "border-surface-700"
+    }`}
+  >
+    <Icon size={20} className="text-surface-400" />
+    <span className={`font-bold text-surface-100 ${featured ? "text-3xl" : "text-2xl"}`}>
+      {value.toLocaleString()}
+    </span>
+    <span className="text-2xs text-surface-500 uppercase tracking-widest font-medium">{label}</span>
   </div>
 );
 
@@ -88,11 +100,11 @@ const LanguageBar: React.FC<{ languages: Record<string, number> }> = ({ language
     .slice(0, 5);
 
   return (
-    <div className="bg-surface-800 border border-surface-700 rounded-xl p-5">
-      <h3 className="text-sm font-semibold text-gray-300 uppercase tracking-wider mb-4">
+    <div className="bg-surface-800 border border-surface-700 rounded-lg p-5">
+      <h3 className="text-2xs font-medium text-surface-500 uppercase tracking-widest mb-4">
         Top Languages
       </h3>
-      <div className="flex h-3 rounded-full overflow-hidden mb-4 bg-surface-700">
+      <div className="flex h-1.5 rounded-full overflow-hidden mb-4 bg-surface-700">
         {sorted.map(([lang, count]) => (
           <div
             key={lang}
@@ -107,13 +119,13 @@ const LanguageBar: React.FC<{ languages: Record<string, number> }> = ({ language
       </div>
       <div className="flex flex-wrap gap-3">
         {sorted.map(([lang, count]) => (
-          <div key={lang} className="flex items-center gap-1.5 text-xs text-gray-400">
+          <div key={lang} className="flex items-center gap-1.5 text-xs text-surface-400">
             <span
-              className="w-2.5 h-2.5 rounded-full"
+              className="w-2 h-2 rounded-full"
               style={{ backgroundColor: languageColors[lang] || "#6b7280" }}
             />
             <span>{lang}</span>
-            <span className="text-gray-500">{Math.round((count / total) * 100)}%</span>
+            <span className="text-surface-500">{Math.round((count / total) * 100)}%</span>
           </div>
         ))}
       </div>
@@ -126,26 +138,26 @@ const RepoCard: React.FC<{ repo: GitHubRepo }> = ({ repo }) => (
     href={repo.html_url}
     target="_blank"
     rel="noopener noreferrer"
-    className="block bg-surface-800 border border-surface-700 rounded-xl p-4 hover:border-accent/50 transition-all duration-300 hover:shadow-lg hover:shadow-accent/5 group"
+    className="block bg-surface-800 border border-surface-700 rounded-lg p-4 shadow-card hover:shadow-card-hover hover:border-surface-600 transition-all duration-300 group"
   >
     <div className="flex items-start justify-between mb-2">
-      <h4 className="font-semibold text-white group-hover:text-accent-light transition-colors truncate">
+      <h4 className="font-semibold text-surface-200 group-hover:text-accent-light transition-colors truncate text-sm">
         {repo.name}
       </h4>
-      <div className="flex items-center gap-3 text-xs text-gray-400 flex-shrink-0 ml-3">
-        <span className="flex items-center gap-1">
-          ⭐ {repo.stargazers_count.toLocaleString()}
+      <div className="flex items-center gap-3 text-surface-500 flex-shrink-0 ml-3">
+        <span className="flex items-center gap-1 text-2xs font-mono">
+          <Star size={12} /> {repo.stargazers_count.toLocaleString()}
         </span>
-        <span className="flex items-center gap-1">
-          🍴 {repo.forks_count.toLocaleString()}
+        <span className="flex items-center gap-1 text-2xs font-mono">
+          <GitFork size={12} /> {repo.forks_count.toLocaleString()}
         </span>
       </div>
     </div>
-    <p className="text-sm text-gray-400 line-clamp-2 mb-3">
+    <p className="text-sm text-surface-400 line-clamp-2 mb-3">
       {repo.description || "No description provided"}
     </p>
     {repo.language && (
-      <span className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-surface-700 text-gray-300">
+      <span className="inline-flex items-center gap-1.5 text-xs px-2 py-0.5 rounded-md bg-surface-750 text-surface-300">
         <span
           className="w-2 h-2 rounded-full"
           style={{ backgroundColor: languageColors[repo.language] || "#6b7280" }}
@@ -212,23 +224,21 @@ const GitHubExplorer: React.FC = () => {
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       {/* Search Bar */}
-      <form onSubmit={handleSearch} className="relative">
+      <form onSubmit={handleSearch}>
         <div className="flex gap-3">
           <div className="flex-1 relative">
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg">
-              🔍
-            </span>
+            <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-surface-500" />
             <input
               type="text"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Search GitHub username..."
-              className="w-full pl-12 pr-4 py-3 bg-surface-800 border border-surface-700 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all"
+              className="w-full pl-11 pr-4 py-2.5 bg-surface-850 border border-surface-700/50 rounded-lg text-surface-200 placeholder-surface-500 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all text-sm"
             />
           </div>
           <button
             type="submit"
-            className="px-6 py-3 bg-accent hover:bg-accent-dark text-white font-medium rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-accent/25"
+            className="px-5 py-2.5 bg-accent hover:bg-accent-dark text-white font-medium rounded-lg transition-all duration-200 shadow-glow-sm hover:shadow-glow-md text-sm"
           >
             Explore
           </button>
@@ -238,7 +248,8 @@ const GitHubExplorer: React.FC = () => {
       {loading && <Skeleton />}
 
       {error && (
-        <div className="bg-red-500/10 border border-red-500/30 text-red-400 px-5 py-4 rounded-xl text-center">
+        <div className="flex items-center gap-3 bg-red-500/10 border border-red-500/20 text-red-400 px-4 py-3 rounded-lg text-sm">
+          <AlertTriangle size={16} />
           {error}
         </div>
       )}
@@ -246,32 +257,32 @@ const GitHubExplorer: React.FC = () => {
       {!loading && !error && user && (
         <>
           {/* Profile Card */}
-          <div className="bg-surface-800 border border-surface-700 rounded-xl p-6 flex items-center gap-6">
+          <div className="bg-surface-800 border border-surface-700 rounded-lg p-6 flex items-center gap-6">
             <img
               src={user.avatar_url}
               alt={user.name || user.login}
-              className="w-24 h-24 rounded-full ring-2 ring-accent/30"
+              className="w-20 h-20 rounded-full ring-1 ring-surface-700"
             />
             <div>
-              <h2 className="text-2xl font-bold text-white">{user.name || user.login}</h2>
+              <h2 className="text-xl font-semibold text-surface-100">{user.name || user.login}</h2>
               <a
                 href={user.html_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-accent-light hover:underline"
+                className="inline-flex items-center gap-1 text-xs text-surface-400 hover:text-accent-light transition-colors"
               >
                 @{user.login}
+                <ExternalLink size={10} />
               </a>
-              {user.bio && <p className="text-sm text-gray-400 mt-2 max-w-md">{user.bio}</p>}
+              {user.bio && <p className="text-sm text-surface-400 mt-2 max-w-md">{user.bio}</p>}
             </div>
           </div>
 
-          {/* KPI Cards */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <KPICard label="Repositories" value={user.public_repos} icon="📦" />
-            <KPICard label="Total Stars" value={totalStars} icon="⭐" />
-            <KPICard label="Total Forks" value={totalForks} icon="🍴" />
-            <KPICard label="Gists" value={user.public_gists} icon="📝" />
+          {/* KPI Cards — Stars featured */}
+          <div className="grid grid-cols-3 gap-4">
+            <KPICard label="Total Stars" value={totalStars} icon={Star} featured />
+            <KPICard label="Repositories" value={user.public_repos} icon={Package} />
+            <KPICard label="Total Forks" value={totalForks} icon={GitFork} />
           </div>
 
           {/* Language Bar */}
@@ -279,7 +290,7 @@ const GitHubExplorer: React.FC = () => {
 
           {/* Repo List */}
           <div>
-            <h3 className="text-sm font-semibold text-gray-300 uppercase tracking-wider mb-4">
+            <h3 className="text-2xs font-medium text-surface-500 uppercase tracking-widest mb-4">
               Top Repositories
             </h3>
             <div className="grid gap-3">

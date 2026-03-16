@@ -45,6 +45,7 @@ module.exports = (env, argv) => {
         shared: {
           react: { singleton: true, requiredVersion: "^18.2.0", eager: true },
           "react-dom": { singleton: true, requiredVersion: "^18.2.0", eager: true },
+          "lucide-react": { singleton: true, requiredVersion: "^0.344.0" },
         },
       }),
       new HtmlWebpackPlugin({

@@ -1,4 +1,5 @@
 import React from "react";
+import { Calendar } from "lucide-react";
 import "./index.css";
 
 interface TILEntry {
@@ -74,34 +75,56 @@ const formatDate = (dateStr: string): string => {
   return date.toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",
-    year: "numeric",
   });
 };
 
-const TILCard: React.FC<{ entry: TILEntry; index: number }> = ({ entry, index }) => (
+const getRelativeTime = (dateStr: string): string => {
+  const now = new Date();
+  const date = new Date(dateStr);
+  const diffDays = Math.floor((now.getTime() - date.getTime()) / (1000 * 60 * 60 * 24));
+  if (diffDays === 0) return "today";
+  if (diffDays === 1) return "yesterday";
+  if (diffDays < 7) return `${diffDays}d ago`;
+  if (diffDays < 30) return `${Math.floor(diffDays / 7)}w ago`;
+  return `${Math.floor(diffDays / 30)}mo ago`;
+};
+
+interface TILCardProps {
+  entry: TILEntry;
+  index: number;
+  isLatest?: boolean;
+}
+
+const TILCard: React.FC<TILCardProps> = ({ entry, index, isLatest }) => (
   <div
-    className="bg-surface-800 border border-surface-700 rounded-xl p-5 hover:border-accent/30 transition-all duration-300 hover:shadow-lg hover:shadow-accent/5"
+    className={`bg-surface-800 border border-surface-700 rounded-lg transition-all duration-300 hover:shadow-card-hover hover:border-surface-600 ${
+      isLatest ? "p-6 border-l-2 border-l-accent" : "p-5"
+    }`}
     style={{ animationDelay: `${index * 80}ms` }}
   >
-    <div className="flex items-start justify-between mb-3">
-      <div className="flex items-center gap-2 text-xs text-gray-500">
-        <span>📅</span>
+    <div className="flex items-center justify-between mb-3">
+      <div className="flex items-center gap-1.5 text-2xs text-surface-500 font-mono">
+        <Calendar size={12} />
         <time dateTime={entry.date}>{formatDate(entry.date)}</time>
+        <span className="text-surface-600">·</span>
+        <span>{getRelativeTime(entry.date)}</span>
       </div>
-      <span className="text-xs text-accent-light font-medium bg-accent/10 px-2 py-0.5 rounded-full">
-        TIL #{entry.id}
-      </span>
+      {isLatest && (
+        <span className="text-2xs font-medium text-accent-light bg-accent/10 px-2 py-0.5 rounded-md">
+          Latest
+        </span>
+      )}
     </div>
 
-    <h3 className="text-base font-semibold text-white mb-3 leading-snug">
+    <h3 className={`font-semibold text-surface-200 mb-3 leading-snug ${isLatest ? "text-lg" : "text-base"}`}>
       {entry.title}
     </h3>
 
-    <p className="text-sm text-gray-400 leading-relaxed mb-4">
+    <p className="text-sm text-surface-300 leading-relaxed mb-4">
       {entry.body}
     </p>
 
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-1.5">
       {entry.tags.map((tag) => {
         const colors = tagColors[tag] || {
           bg: "#6b728015",
@@ -111,7 +134,7 @@ const TILCard: React.FC<{ entry: TILEntry; index: number }> = ({ entry, index })
         return (
           <span
             key={tag}
-            className="inline-flex items-center text-xs px-2.5 py-1 rounded-full font-medium"
+            className="inline-flex items-center text-xs px-2 py-0.5 rounded-md font-medium"
             style={{
               backgroundColor: colors.bg,
               color: colors.text,
@@ -130,15 +153,18 @@ const TILFeed: React.FC = () => {
   return (
     <div className="max-w-3xl mx-auto">
       <div className="mb-8">
-        <h2 className="text-2xl font-bold text-white mb-2">Today I Learned</h2>
-        <p className="text-gray-400">
+        <span className="text-2xs font-medium text-surface-500 uppercase tracking-widest">
+          Feed
+        </span>
+        <h2 className="text-xl font-semibold text-surface-100 mt-1">Today I Learned</h2>
+        <p className="text-sm text-surface-400 mt-2">
           Bite-sized learnings from the frontend trenches — one insight at a time.
         </p>
       </div>
 
-      <div className="space-y-4 max-h-[calc(100vh-12rem)] overflow-y-auto pr-2 scrollbar-thin">
+      <div className="space-y-3 max-h-[calc(100vh-12rem)] overflow-y-auto pr-2">
         {entries.map((entry, index) => (
-          <TILCard key={entry.id} entry={entry} index={index} />
+          <TILCard key={entry.id} entry={entry} index={index} isLatest={index === 0} />
         ))}
       </div>
     </div>
