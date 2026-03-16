@@ -35,7 +35,7 @@
     --shimmer-color: rgba(212, 216, 232, 0.5);
   }
 
-  .dark {
+  html.dark {
     --surface-950: 10 11 15;
     --surface-900: 15 17 23;
     --surface-850: 21 23 32;
